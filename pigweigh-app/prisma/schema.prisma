@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Admin {
+  id         String      @id @default(cuid())
+  username   String      @unique
+  password   String
+  name       String
+  createdAt  DateTime    @default(now()) @db.Timestamptz
+  updatedAt  DateTime    @updatedAt @db.Timestamptz
+  srpRecords SrpRecord[]
+}
+
+model SrpRecord {
+  id          String    @id @default(cuid())
+  price       Decimal   @db.Decimal(10, 2)
+  reference   String
+  startDate   DateTime  @db.Timestamptz
+  endDate     DateTime? @db.Timestamptz
+  isActive    Boolean   @default(true)
+  createdById String
+  createdBy   Admin     @relation(fields: [createdById], references: [id])
+  createdAt   DateTime  @default(now()) @db.Timestamptz
+  updatedAt   DateTime  @updatedAt @db.Timestamptz
+}
