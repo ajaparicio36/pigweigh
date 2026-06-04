@@ -8,13 +8,13 @@ RUN apt-get update && \
 
 WORKDIR /app
 
-COPY pyproject.toml ./
+COPY pigweigh-ml/pyproject.toml ./
 
 RUN pip install --no-cache-dir uv && \
     uv pip install --system --no-cache -r pyproject.toml
 
-COPY model.py main.py ./
-COPY models/ ./models/
+COPY pigweigh-ml/model.py pigweigh-ml/main.py ./
+COPY pigweigh-ml/models/ ./models/
 
 ENV DEBUG=False \
     ALLOWED_ORIGINS="*" \
